@@ -108,7 +108,7 @@ async def claim_vps(user_id: int, display_name: str) -> tuple[str, str | None]:
 @commands.hybrid_command(name="claim", description="Claim your free 4 GB RAM, 2-core VPS.")
 @commands.guild_only()
 async def claim(ctx: commands.Context) -> None:
-    await ctx.defer(ephemeral=True, thinking=True)
+    await ctx.defer(ephemeral=True)
     try:
         if not await bot.freevm_member(ctx.author.id):
             await respond(
@@ -163,7 +163,7 @@ async def claim(ctx: commands.Context) -> None:
 @commands.hybrid_command(name="sshx", description="Get a private terminal link to your claimed VPS.")
 @commands.guild_only()
 async def sshx(ctx: commands.Context) -> None:
-    await ctx.defer(ephemeral=True, thinking=True)
+    await ctx.defer(ephemeral=True)
     claims = await store.read_locked()
     record = claims.get(str(ctx.author.id))
     if not record:
@@ -211,7 +211,7 @@ async def sshx(ctx: commands.Context) -> None:
 @commands.hybrid_command(name="release", description="Delete your claimed VPS and release its resources.")
 @commands.guild_only()
 async def release(ctx: commands.Context) -> None:
-    await ctx.defer(ephemeral=True, thinking=True)
+    await ctx.defer(ephemeral=True)
     async with bot.claim_lock:
         claims = await store.read_locked()
         key = str(ctx.author.id)
